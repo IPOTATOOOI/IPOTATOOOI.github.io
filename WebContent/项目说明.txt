@@ -1,0 +1,149 @@
+淘宝双十一大数据可视化分析项目说明
+===========================================
+
+一、项目结构
+-----------
+MyWebApp/
+├── Java Resources/
+│   └── src/
+│       └── dbtaobao/
+│           └── connDb.java          # 数据库连接和查询类
+├── WebContent/
+│   ├── index.jsp                    # 消费行为分析页面
+│   ├── index1.jsp                   # 性别交易对比页面
+│   ├── index2.jsp                   # 年龄段分析页面
+│   ├── index3.jsp                   # 热门商品类别页面
+│   ├── index4.jsp                   # 省份交易分布页面
+│   ├── css/
+│   │   └── style.css                # 样式文件
+│   ├── js/
+│   │   ├── echarts.min.js           # ECharts核心库（需下载）
+│   │   └── china.js                 # 中国地图扩展（需下载）
+│   └── lib/
+│       └── jquery.min.js            # jQuery库（可选）
+
+
+二、所需第三方库文件（需要自行下载）
+---------------------------------
+
+1. echarts.min.js
+   - 下载地址：https://echarts.apache.org/zh/download.html
+   - 版本建议：4.x 或 5.x 版本
+   - 放置位置：WebContent/js/echarts.min.js
+
+2. china.js（中国地图数据）
+   - 下载地址：https://echarts.apache.org/examples/data/asset/geo/china.js
+   - 或从 GitHub：https://github.com/apache/echarts/tree/master/test/data/map/js
+   - 放置位置：WebContent/js/china.js
+
+3. jquery.min.js（可选，项目中未使用）
+   - 下载地址：https://jquery.com/download/
+   - 放置位置：WebContent/lib/jquery.min.js
+
+
+三、数据库配置
+--------------
+
+1. 数据库名称：dbtaobao
+2. 数据表：user_log
+3. 连接配置（在 connDb.java 中）：
+   - URL: jdbc:MySQL://localhost:3306/dbtaobao
+   - 用户名: root
+   - 密码: root
+
+4. user_log 表结构应包含以下字段：
+   - action: 用户行为（0-点击, 1-添加购物车, 2-购买, 3-特别关注）
+   - gender: 性别（0-女, 1-男）
+   - age_range: 年龄段（1-8）
+   - cat_id: 商品类别ID
+   - province: 省份名称
+
+
+四、所需 JAR 包
+--------------
+
+需要将以下 JAR 包添加到项目的 lib 目录：
+1. mysql-connector-java-x.x.x.jar
+   - MySQL JDBC驱动
+   - 下载：https://dev.mysql.com/downloads/connector/j/
+
+
+五、部署步骤
+-----------
+
+1. 安装 MySQL 数据库，创建 dbtaobao 数据库和 user_log 表
+2. 导入测试数据到 user_log 表
+3. 下载并放置所需的第三方 JS 库文件
+4. 添加 MySQL JDBC 驱动到项目
+5. 将项目部署到 Tomcat 服务器
+6. 访问 http://localhost:8080/MyWebApp/index.jsp
+
+
+六、页面功能说明
+--------------
+
+1. index.jsp - 所有买家消费行为比例图
+   - 使用玫瑰图展示不同消费行为的比例
+   - 包括：点击、添加购物车、购买、特别关注
+
+2. index1.jsp - 男女买家交易对比图
+   - 使用环形饼图展示男女买家的交易数量对比
+   - 蓝色代表男性，粉色代表女性
+
+3. index2.jsp - 男女买家各年龄段交易对比图
+   - 使用分组柱状图展示不同年龄段的男女交易数据
+   - 年龄段：18岁以下、18-24岁、25-29岁等
+
+4. index3.jsp - 销量前五商品类别排行
+   - 使用柱状图展示销量最高的5个商品类别
+   - 包含渐变色效果
+
+5. index4.jsp - 各省份成交量分布图
+   - 使用中国地图热力图展示各省份的成交量
+   - 颜色深浅代表成交量高低
+
+
+七、注意事项
+-----------
+
+1. 确保数据库连接配置正确
+2. 确保所有 JS 文件路径正确
+3. 如果使用中国地图，必须引入 china.js 文件
+4. 页面编码统一使用 UTF-8
+5. 建议使用 Tomcat 8.0 及以上版本
+
+
+八、常见问题
+-----------
+
+Q1: 页面显示空白或图表不显示？
+A: 检查 echarts.min.js 是否正确引入，浏览器控制台是否有错误信息
+
+Q2: 中国地图不显示？
+A: 确保 china.js 文件已下载并正确放置在 js 目录下
+
+Q3: 数据库连接失败？
+A: 检查 MySQL 服务是否启动，数据库名、用户名、密码是否正确
+
+Q4: 乱码问题？
+A: 确保所有文件都使用 UTF-8 编码保存
+
+
+九、项目特色
+-----------
+
+1. 使用渐变色背景和现代化UI设计
+2. 响应式布局，支持不同屏幕尺寸
+3. 导航栏美化，当前页面高亮显示
+4. 图表动画效果，提升用户体验
+5. 数据实时从数据库读取，动态展示
+
+
+十、扩展建议
+-----------
+
+1. 可以添加数据筛选功能（按时间、地区等）
+2. 添加数据导出功能（导出为图片或PDF）
+3. 增加更多图表类型（折线图、雷达图等）
+4. 添加用户登录和权限管理
+5. 实现数据实时刷新功能
