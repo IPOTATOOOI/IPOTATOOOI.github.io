@@ -1,31 +1,143 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# 淘宝双11大数据可视化分析平台
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+## 项目简介
+这是一个基于Java Web和ECharts的淘宝双11大数据可视化分析平台，通过对用户行为数据的多维度分析，提供直观的数据可视化展示。
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+## 技术栈
+- **后端**: Java + JSP + JDBC
+- **前端**: HTML5 + CSS3 + JavaScript
+- **可视化**: ECharts 5.0
+- **数据库**: MySQL 5.7+
 
-# Instructions
+## 项目结构
+```
+项目根目录/
+├── Java Resources/
+│   └── src/
+│       └── dbtaobao/
+│           └── connDb.java          # 数据库连接和查询类
+├── WebContent/
+│   ├── js/
+│   │   ├── echarts.min.js          # ECharts核心库
+│   │   └── china.js                 # 中国地图数据
+│   ├── WEB-INF/
+│   │   ├── lib/
+│   │   │   └── mysql-connector-java-5.1.45-bin.jar
+│   │   └── web.xml                  # Web应用配置文件
+│   ├── error/
+│   │   ├── 404.jsp                  # 404错误页面
+│   │   └── 500.jsp                  # 500错误页面
+│   ├── home.jsp                     # 首页导航
+│   ├── index.jsp                    # 消费行为分析
+│   ├── index1.jsp                   # 男女买家对比
+│   ├── index2.jsp                   # 年龄段分析
+│   ├── index3.jsp                   # 热门商品类别
+│   └── index4.jsp                   # 地域分布分析
+└── database/
+    └── create_tables.sql            # 数据库建表脚本
+```
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+## 功能模块
 
-See more info at https://academicpages.github.io/
+### 1. 消费行为分析 (index.jsp)
+- 展示用户的点击、购买、收藏、添加购物车等行为比例
+- 使用玫瑰饼图展示各种消费行为的占比
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+### 2. 男女买家对比 (index1.jsp)
+- 对比男性和女性买家的购买数量
+- 使用环形饼图展示性别分布
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+### 3. 年龄段分析 (index2.jsp)
+- 展示不同年龄段男女买家的交易对比
+- 使用柱状图展示各年龄段的数据分布
 
-# Changelog -- bugfixes and enhancements
+### 4. 热门商品类别 (index3.jsp)
+- 展示销量前五的商品类别
+- 结合饼图和排行榜展示热门商品
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
+### 5. 地域分布分析 (index4.jsp)
+- 展示各省份的总成交量
+- 使用中国地图热力图展示地域分布
 
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+## 安装部署
+
+### 1. 环境要求
+- JDK 1.8 或以上
+- Apache Tomcat 8.0 或以上
+- MySQL 5.7 或以上
+- Eclipse 或 IntelliJ IDEA（可选）
+
+### 2. 数据库配置
+1. 创建数据库：
+```sql
+CREATE DATABASE dbtaobao CHARACTER SET utf8mb4;
+```
+
+2. 执行建表脚本：
+```bash
+mysql -u root -p dbtaobao < database/create_tables.sql
+```
+
+3. 修改数据库连接配置（如果需要）：
+编辑 `Java Resources/src/dbtaobao/connDb.java` 文件中的连接参数：
+```java
+con = DriverManager.getConnection("jdbc:MySQL://localhost:3306/dbtaobao","root","root");
+```
+
+### 3. 依赖配置
+1. 下载并添加以下依赖到 `WebContent/WEB-INF/lib/` 目录：
+   - mysql-connector-java-5.1.45-bin.jar（或更高版本）
+
+2. 下载并添加ECharts到 `WebContent/js/` 目录：
+   - [ECharts官网下载](https://echarts.apache.org/zh/download.html)
+   - 需要下载 `echarts.min.js` 和 `china.js`（中国地图）
+
+### 4. 部署运行
+1. 将项目导入到IDE中（Eclipse/IntelliJ IDEA）
+2. 配置Tomcat服务器
+3. 部署项目到Tomcat
+4. 启动Tomcat服务器
+5. 访问 `http://localhost:8080/项目名/home.jsp`
+
+## 注意事项
+
+1. **数据库连接**：确保MySQL服务正在运行，并且用户名密码正确
+2. **字符编码**：所有JSP页面都使用UTF-8编码，确保中文显示正常
+3. **浏览器兼容**：建议使用Chrome、Firefox、Edge等现代浏览器
+4. **测试数据**：SQL脚本中包含了生成测试数据的存储过程，会自动生成10000条测试数据
+
+## 项目特色
+
+1. **响应式设计**：所有页面都支持窗口自适应
+2. **动画效果**：图表加载时有动画效果，提升用户体验
+3. **统一导航**：每个页面都有统一的导航栏，方便切换
+4. **美观UI**：采用渐变色和现代化设计风格
+5. **数据可视化**：使用ECharts实现丰富的图表展示
+
+## 扩展建议
+
+1. **实时数据**：可以接入实时数据流，实现实时数据分析
+2. **更多维度**：添加时间维度分析，如按小时、按日期的趋势分析
+3. **用户画像**：基于现有数据构建用户画像系统
+4. **预测分析**：加入机器学习算法，预测销售趋势
+5. **导出功能**：添加数据和图表导出功能
+
+## 常见问题
+
+### Q1: 页面显示乱码？
+A: 检查数据库字符集是否为utf8mb4，JSP页面编码是否为UTF-8
+
+### Q2: 图表不显示？
+A: 检查echarts.min.js是否正确引入，浏览器控制台是否有错误信息
+
+### Q3: 地图不显示？
+A: 需要额外下载china.js文件，放在js目录下
+
+### Q4: 数据库连接失败？
+A: 检查MySQL服务是否启动，用户名密码是否正确，端口是否为3306
+
+## 作者
+淘宝双11大数据可视化分析团队
+
+## 许可证
+MIT License
